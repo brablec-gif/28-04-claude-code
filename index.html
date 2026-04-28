@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hack Your Way 2026 · Osobní ohlédnutí</title>
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141824' rx='4'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%2389a6f9'/%3E%3Ccircle cx='24' cy='8' r='2' fill='%2389a6f9'/%3E%3Ccircle cx='8' cy='24' r='2' fill='%2389a6f9'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%2389a6f9'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2389a6f9'/%3E%3Ccircle cx='16' cy='6' r='1.5' fill='%2389a6f9'/%3E%3Ccircle cx='16' cy='26' r='1.5' fill='%2389a6f9'/%3E%3Ccircle cx='6' cy='16' r='1.5' fill='%2389a6f9'/%3E%3Ccircle cx='26' cy='16' r='1.5' fill='%2389a6f9'/%3E%3Cline x1='8' y1='8' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.7'/%3E%3Cline x1='24' y1='8' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.7'/%3E%3Cline x1='8' y1='24' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.7'/%3E%3Cline x1='24' y1='24' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.7'/%3E%3Cline x1='16' y1='6' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.5'/%3E%3Cline x1='6' y1='16' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.5'/%3E%3Cline x1='26' y1='16' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.5'/%3E%3Cline x1='16' y1='26' x2='16' y2='16' stroke='%2389a6f9' stroke-width='1' opacity='0.5'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-100: #141824;
+      --blue-90: #1e2539;
+      --blue-40: #89a6f9;
+      --blue-30: #b4c5fc;
+      --blue-20: #d5dffd;
+      --blue-10: #f0f4fe;
+      --yellow: #fde12d;
+      --gray-10: #f6f3ed;
+      --gray-20: #e2dfd9;
+      --easing: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--blue-100);
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--blue-100);
+      line-height: 32px;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 48px;
+    }
+
+    h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 35.2px;
+    }
+
+    .p-dark {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--gray-10);
+      line-height: 28.8px;
+    }
+
+    .nav-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-100);
+      text-transform: uppercase;
+      letter-spacing: -0.14px;
+      text-decoration: none;
+      transition: opacity 0.2s var(--easing);
+    }
+
+    .nav-link:hover {
+      opacity: 0.7;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: var(--blue-40);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue-100);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* Hero */
+    .hero-section {
+      background-color: var(--blue-100);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--gray-10);
+      line-height: 1.1;
+    }
+
+    @media (max-width: 768px) {
+      .hero-h1 {
+        font-size: 36px;
+      }
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-style: italic;
+      color: var(--blue-30);
+    }
+
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-40);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--yellow);
+      color: var(--blue-100);
+      border-radius: 555px;
+      padding: 16px 48px;
+      font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      border: 2px solid var(--blue-100);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s var(--easing), box-shadow 0.2s var(--easing);
+      letter-spacing: 0.5px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(253, 225, 45, 0.3);
+    }
+
+    /* Word cloud */
+    .word-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .word-cloud span {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      line-height: 1.1;
+      transition: transform 0.3s var(--easing);
+    }
+
+    .word-cloud span:hover {
+      transform: scale(1.08) !important;
+    }
+
+    /* Impressions section */
+    .impressions-section {
+      background-color: var(--gray-10);
+      padding: 96px 0;
+    }
+
+    .impression-card {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(20, 24, 36, 0.08);
+      padding: 24px;
+      border-radius: 8px;
+      transition: transform 0.3s var(--easing), box-shadow 0.3s var(--easing);
+    }
+
+    .impression-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(20, 24, 36, 0.14);
+    }
+
+    .impression-card h3 {
+      font-size: 20px;
+      line-height: 24px;
+      color: var(--blue-100);
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .impression-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .icon-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--blue-10);
+      border-radius: 10px;
+      color: var(--blue-40);
+    }
+
+    /* Learnings section */
+    .learnings-section {
+      background-color: var(--blue-90);
+      padding: 96px 0;
+    }
+
+    .learning-block {
+      padding: 32px;
+      border-radius: 12px;
+      background: rgba(137, 166, 249, 0.07);
+      border: 1px solid rgba(137, 166, 249, 0.15);
+      transition: transform 0.3s var(--easing), background 0.3s;
+    }
+
+    .learning-block:hover {
+      background: rgba(137, 166, 249, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .learning-block h3 {
+      color: var(--gray-10);
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+
+    .learning-block ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .learning-block ul li {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--gray-10);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .learning-block ul li::before {
+      content: '›';
+      color: var(--blue-40);
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    /* Section heading with icon */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-heading-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--blue-100);
+      padding: 48px 0;
+      border-top: 1px solid rgba(137, 166, 249, 0.2);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s var(--easing), transform 0.6s var(--easing);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Section dividers */
+    .hr-accent {
+      width: 64px;
+      height: 2px;
+      background-color: var(--blue-40);
+      border: none;
+      margin: 24px 0;
+    }
+
+    /* Responsive grid helpers */
+    .impressions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .impressions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .impressions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .learnings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .learnings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .learnings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-columns {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-right {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero-columns {
+        flex-direction: column;
+      }
+
+      .hero-right {
+        width: 100%;
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    /* Mobile nav */
+    .nav-links-desktop {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--blue-100);
+      transition: all 0.3s var(--easing);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--blue-40);
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--easing), padding 0.3s var(--easing);
+    }
+
+    .mobile-nav.open {
+      max-height: 300px;
+      padding: 12px 0 20px;
+    }
+
+    .mobile-nav a {
+      padding: 12px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue-100);
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: -0.14px;
+      border-bottom: 1px solid rgba(20,24,36,0.1);
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .nav-links-desktop { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+    }
+
+    /* Hero responsive */
+    @media (max-width: 640px) {
+      .hero-section .container {
+        padding-top: 48px !important;
+        padding-bottom: 56px !important;
+      }
+      .hero-subtitle { font-size: 18px; }
+      .cta-btn { padding: 14px 32px; font-size: 16px; width: 100%; text-align: center; }
+      .word-cloud span { font-size: clamp(14px, 4vw, 100%) !important; }
+      .hr-accent { margin: 16px 0; }
+    }
+
+    /* Clamp word cloud sizes on small screens */
+    @media (max-width: 480px) {
+      .word-cloud { gap: 8px; }
+    }
+
+    /* Charts section responsive */
+    .charts-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width: 640px) {
+      .charts-inner {
+        padding: 0 16px;
+      }
+    }
+
+    .charts-flex {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .chart-card {
+      flex: 1;
+      min-width: 280px;
+      background: #141824;
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .chart-card {
+        padding: 20px;
+        min-width: 0;
+        width: 100%;
+        flex: none;
+      }
+      .charts-flex {
+        gap: 20px;
+      }
+    }
+
+    /* Section padding responsive */
+    @media (max-width: 640px) {
+      .impressions-section,
+      .learnings-section {
+        padding: 56px 0;
+      }
+    }
+
+    /* Learnings grid responsive */
+    @media (max-width: 640px) {
+      .section-heading h2 {
+        font-size: 32px;
+        line-height: 36px;
+      }
+      .section-heading-icon i {
+        width: 28px !important;
+        height: 28px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;">
+      <span class="nav-logo">HYW 2026</span>
+      <div class="nav-links-desktop">
+        <a href="#hero" class="nav-link">Ohlédnutí</a>
+        <a href="#impressions" class="nav-link">Dojmy</a>
+        <a href="#prednásky" class="nav-link">Přednášky</a>
+        <a href="#prednásky" class="nav-link">Workshopy</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Otevřít menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#hero" onclick="closeMobileNav()">Ohlédnutí</a>
+      <a href="#impressions" onclick="closeMobileNav()">Dojmy</a>
+      <a href="#prednásky" onclick="closeMobileNav()">Přednášky</a>
+      <a href="#prednásky" onclick="closeMobileNav()">Workshopy</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero-section" id="hero">
+
+    <!-- SVG Background: dot grid + diagonal lines -->
+    <svg class="hero-bg-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Dot grid pattern -->
+        <pattern id="dot-grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="20" cy="20" r="1.2" fill="#1e2539" />
+        </pattern>
+        <!-- Smaller secondary dot grid offset -->
+        <pattern id="dot-grid-sm" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="0.6" fill="#1e2539" />
+        </pattern>
+        <!-- Diagonal lines pattern -->
+        <pattern id="diag-lines" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="80" x2="80" y2="0" stroke="#1e2539" stroke-width="0.8" />
+          <line x1="-20" y1="80" x2="60" y2="0" stroke="#1e2539" stroke-width="0.4" opacity="0.5" />
+          <line x1="20" y1="80" x2="100" y2="0" stroke="#1e2539" stroke-width="0.4" opacity="0.5" />
+        </pattern>
+        <!-- Cross-hatch subtle accent pattern -->
+        <pattern id="cross-hatch" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="120" y2="120" stroke="#1e2539" stroke-width="0.5" opacity="0.6" />
+          <line x1="120" y1="0" x2="0" y2="120" stroke="#1e2539" stroke-width="0.5" opacity="0.6" />
+        </pattern>
+        <!-- Circuit-like path marker -->
+        <marker id="dot-marker" markerWidth="4" markerHeight="4" refX="2" refY="2">
+          <circle cx="2" cy="2" r="1.5" fill="#89a6f9" opacity="0.3" />
+        </marker>
+      </defs>
+
+      <!-- Layer 1: primary dot grid -->
+      <rect width="100%" height="100%" fill="url(#dot-grid)" />
+      <!-- Layer 2: secondary smaller dots -->
+      <rect width="100%" height="100%" fill="url(#dot-grid-sm)" opacity="0.4" />
+      <!-- Layer 3: diagonal lines -->
+      <rect width="100%" height="100%" fill="url(#diag-lines)" />
+      <!-- Layer 4: cross-hatch accents -->
+      <rect width="100%" height="100%" fill="url(#cross-hatch)" opacity="0.3" />
+
+      <!-- Circuit-like decorative lines with nodes -->
+      <!-- Top-left circuit branch -->
+      <g opacity="0.25">
+        <line x1="0" y1="120" x2="180" y2="120" stroke="#89a6f9" stroke-width="1" />
+        <line x1="180" y1="120" x2="180" y2="220" stroke="#89a6f9" stroke-width="1" />
+        <line x1="180" y1="220" x2="320" y2="220" stroke="#89a6f9" stroke-width="1" />
+        <circle cx="180" cy="120" r="3" fill="#89a6f9" />
+        <circle cx="180" cy="220" r="3" fill="#89a6f9" />
+        <circle cx="320" cy="220" r="5" fill="none" stroke="#89a6f9" stroke-width="1.5" />
+      </g>
+
+      <!-- Top-right circuit branch -->
+      <g opacity="0.2">
+        <line x1="100%" y1="80" x2="calc(100% - 200px)" y2="80" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 200px)" y1="80" x2="calc(100% - 200px)" y2="200" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 200px)" y1="200" x2="calc(100% - 350px)" y2="200" stroke="#89a6f9" stroke-width="1" />
+        <circle cx="calc(100% - 200px)" cy="80" r="3" fill="#89a6f9" />
+        <circle cx="calc(100% - 200px)" cy="200" r="3" fill="#89a6f9" />
+      </g>
+
+      <!-- Bottom-left flowing circuit -->
+      <g opacity="0.22">
+        <line x1="0" y1="80%" x2="140" y2="80%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="140" y1="80%" x2="140" y2="70%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="140" y1="70%" x2="300" y2="70%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="300" y1="70%" x2="300" y2="90%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="300" y1="90%" x2="500" y2="90%" stroke="#89a6f9" stroke-width="1" />
+        <circle cx="140" cy="80%" r="3" fill="#89a6f9" />
+        <circle cx="300" cy="70%" r="3" fill="#89a6f9" />
+        <circle cx="300" cy="90%" r="3" fill="#89a6f9" />
+        <circle cx="500" cy="90%" r="5" fill="none" stroke="#89a6f9" stroke-width="1.5" />
+      </g>
+
+      <!-- Middle decorative nodes cluster -->
+      <g opacity="0.15">
+        <circle cx="55%" cy="50%" r="60" fill="none" stroke="#89a6f9" stroke-width="0.8" />
+        <circle cx="55%" cy="50%" r="100" fill="none" stroke="#89a6f9" stroke-width="0.4" />
+        <circle cx="55%" cy="50%" r="4" fill="#89a6f9" />
+      </g>
+
+      <!-- Bottom right intricate branch -->
+      <g opacity="0.2">
+        <line x1="100%" y1="85%" x2="calc(100% - 120px)" y2="85%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 120px)" y1="85%" x2="calc(100% - 120px)" y2="65%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 120px)" y1="65%" x2="calc(100% - 280px)" y2="65%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 280px)" y1="65%" x2="calc(100% - 280px)" y2="75%" stroke="#89a6f9" stroke-width="1" />
+        <line x1="calc(100% - 280px)" y1="75%" x2="calc(100% - 420px)" y2="75%" stroke="#89a6f9" stroke-width="1" />
+        <circle cx="calc(100% - 120px)" cy="85%" r="3" fill="#89a6f9" />
+        <circle cx="calc(100% - 120px)" cy="65%" r="3" fill="#89a6f9" />
+        <circle cx="calc(100% - 280px)" cy="65%" r="3" fill="#89a6f9" />
+        <circle cx="calc(100% - 280px)" cy="75%" r="3" fill="#89a6f9" />
+      </g>
+    </svg>
+
+    <!-- Hero content -->
+    <div class="container" style="position:relative; z-index:10; padding-top:96px; padding-bottom:96px;">
+      <div class="hero-columns">
+
+        <!-- Left column -->
+        <div class="hero-left">
+          <p class="hero-label reveal">27–29. dubna 2026 · Brno</p>
+
+          <h1 class="hero-h1 reveal reveal-delay-1" style="margin: 16px 0 20px;">
+            Hack Your Way 2026
+          </h1>
+
+          <p class="hero-subtitle reveal reveal-delay-2" style="margin: 0 0 24px;">
+            Osobní ohlédnutí za konferencí
+          </p>
+
+          <hr class="hr-accent reveal reveal-delay-3" />
+
+          <p class="p-dark reveal reveal-delay-3" style="max-width: 520px; margin-bottom: 40px;">
+            Tři dny. Dvanáct přednášek. Dvanáct workshopů. Vibe coding hackathon. A nespočet rozhovorů, které změnily pohled na to, kam AI míří a co to znamená pro nás všechny.
+          </p>
+
+          <a href="#impressions" class="cta-btn reveal reveal-delay-4">
+            Číst dál ↓
+          </a>
+        </div>
+
+        <!-- Right column — Word Cloud -->
+        <div class="hero-right reveal reveal-delay-2">
+          <div class="word-cloud" style="padding: 20px 0;">
+            <span style="font-size:48px; color:#fde12d; font-weight:900;">AI</span>
+            <span style="font-size:36px; color:#89a6f9;">Vibe Coding</span>
+            <span style="font-size:28px; color:#b4c5fc;">Hackathon</span>
+            <span style="font-size:22px; color:#f6f3ed;">Inovace</span>
+            <span style="font-size:32px; color:#89a6f9; transform: rotate(-3deg);">Budoucnost</span>
+            <span style="font-size:18px; color:#d5dffd;">Workflow</span>
+            <span style="font-size:24px; color:#fde12d;">Automatizace</span>
+            <span style="font-size:30px; color:#b4c5fc;">Agenti</span>
+            <span style="font-size:20px; color:#f6f3ed;">Prompty</span>
+            <span style="font-size:26px; color:#89a6f9;">LLM</span>
+            <span style="font-size:20px; color:#d5dffd; transform: rotate(2deg);">Produktivita</span>
+            <span style="font-size:22px; color:#fde12d;">Kreativita</span>
+            <span style="font-size:18px; color:#b4c5fc;">No-code</span>
+            <span style="font-size:20px; color:#f6f3ed; transform: rotate(-2deg);">Byznys</span>
+            <span style="font-size:24px; color:#89a6f9;">Spolupráce</span>
+            <span style="font-size:28px; color:#fde12d;">GPT</span>
+            <span style="font-size:32px; color:#89a6f9; transform: rotate(3deg);">Claude</span>
+            <span style="font-size:22px; color:#b4c5fc;">Cursor</span>
+            <span style="font-size:18px; color:#d5dffd;">Networking</span>
+            <span style="font-size:26px; color:#f6f3ed;">Inspirace</span>
+            <span style="font-size:20px; color:#89a6f9;">Technologie</span>
+            <span style="font-size:24px; color:#fde12d; transform: rotate(-1deg);">Transformace</span>
+            <span style="font-size:18px; color:#b4c5fc;">Nástroje</span>
+            <span style="font-size:22px; color:#f6f3ed;">Future</span>
+            <span style="font-size:28px; color:#89a6f9;">MCP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IMPRESSIONS ===================== -->
+  <section class="impressions-section" id="impressions">
+    <div class="container">
+
+      <div class="section-heading reveal" style="margin-bottom: 56px;">
+        <span class="section-heading-icon" style="color: var(--blue-100);">
+          <i data-lucide="star" style="width:40px; height:40px;"></i>
+        </span>
+        <h2 style="color: var(--blue-100); margin: 0;">Moje Dojmy</h2>
+      </div>
+
+      <div class="impressions-grid">
+
+        <!-- Card 1 -->
+        <div class="impression-card reveal reveal-delay-1">
+          <div class="icon-wrapper">
+            <i data-lucide="users" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Networking nad přednášky</h3>
+          <p>Důležitější než samotné přednášky je networking. Nejcennější poznatky přicházejí v kulisách — u kávy, na afterparty, v náhodném rozhovoru se spolúčastníkem.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="impression-card reveal reveal-delay-2">
+          <div class="icon-wrapper">
+            <i data-lucide="database" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Jedno místo pravdy</h3>
+          <p>Pro AI je zásadní mít jedno místo pravdy. Roztříštěná data a znalosti napříč nástroji AI zmatou — konsolidace je první krok k funkční implementaci.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="impression-card reveal reveal-delay-3">
+          <div class="icon-wrapper">
+            <i data-lucide="file-text" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Popsat firmu předem</h3>
+          <p>Čím lépe budeme mít popsanou firmu předem, tím snáz se nám bude AI zavádět. Dokumentace procesů, hodnot a kontextu není overhead — je to základ úspěchu.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="impression-card reveal reveal-delay-1">
+          <div class="icon-wrapper">
+            <i data-lucide="target" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Nejlepší proces pro start</h3>
+          <p>Pro automatizaci je dobré najít proces s největším přínosem a nejmenším odporem. Nezačínat tím nejtěžším — vybrat quickwin, který přesvědčí tým i vedení.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="impression-card reveal reveal-delay-2">
+          <div class="icon-wrapper">
+            <i data-lucide="layers" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Dokonalá platforma neexistuje</h3>
+          <p>Dokonalá AI platforma neexistuje. Každý nástroj má svoje limity — klíč je vybrat ten, který nejlépe sedí na konkrétní use-case, a nepátrat po dokonalém řešení.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="impression-card reveal reveal-delay-3">
+          <div class="icon-wrapper">
+            <i data-lucide="bar-chart" style="width:22px; height:22px;"></i>
+          </div>
+          <h3>Extrémní škála dovedností</h3>
+          <p>Škála AI dovedností je dnes extrémně široká. Na jedné konferenci seděli vedle sebe úplní začátečníci i pokročilí buildery — AI demokratizuje technologii, ale vytváří nové propasti.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LEARNINGS ===================== -->
+  <section class="learnings-section" id="learnings">
+    <div class="container">
+
+      <div class="section-heading reveal" style="margin-bottom: 56px;">
+        <span class="section-heading-icon" style="color: var(--blue-40);">
+          <i data-lucide="book-open" style="width:40px; height:40px;"></i>
+        </span>
+        <h2 style="color: var(--gray-10); margin: 0;">Co jsem se Naučil</h2>
+      </div>
+
+      <div class="learnings-grid">
+
+        <!-- Block 1: AI nástroje -->
+        <div class="learning-block reveal reveal-delay-1">
+          <span style="color: var(--blue-40);">
+            <i data-lucide="brain" style="width:36px; height:36px;"></i>
+          </span>
+          <h3>AI nástroje</h3>
+          <ul>
+            <li>Praktické využití Claude a GPT-4 v každodenním workflow</li>
+            <li>MCP protokol a jak propojuje AI s externími nástroji</li>
+            <li>Cursor jako game-changer pro vibe coding a rychlý vývoj</li>
+            <li>Porovnání různých LLM modelů pro specifické use-cases</li>
+          </ul>
+        </div>
+
+        <!-- Block 2: Nové Procesy -->
+        <div class="learning-block reveal reveal-delay-2">
+          <span style="color: var(--blue-40);">
+            <i data-lucide="workflow" style="width:36px; height:36px;"></i>
+          </span>
+          <h3>Nové Procesy</h3>
+          <ul>
+            <li>Automatizace repetitivních úkolů pomocí AI agentů</li>
+            <li>No-code přístup k budování komplexních systémů</li>
+            <li>Iterativní prompt engineering pro konzistentní výstupy</li>
+            <li>Integrace AI do stávajících týmových procesů</li>
+          </ul>
+        </div>
+
+        <!-- Block 3: Budoucí Plány -->
+        <div class="learning-block reveal reveal-delay-3">
+          <span style="color: var(--blue-40);">
+            <i data-lucide="rocket" style="width:36px; height:36px;"></i>
+          </span>
+          <h3>Budoucí Plány</h3>
+          <ul>
+            <li>Implementovat AI asistenta do klíčových byznys procesů</li>
+            <li>Experimentovat s multi-agent systémy pro komplexní projekty</li>
+            <li>Sdílet získané znalosti s týmem a komunitou</li>
+            <li>Vybudovat vlastní automation stack inspirovaný konferencí</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="prednásky" style="background:#1e2539; padding: 64px 0;">
+    <div class="charts-inner">
+      <div class="section-heading reveal" style="margin-bottom:48px;">
+        <span class="section-heading-icon" style="color:#89a6f9;">
+          <i data-lucide="mic" style="width:40px; height:40px;"></i>
+        </span>
+        <h2 style="color:#f6f3ed; margin:0;">Přednášky &amp; Workshopy</h2>
+      </div>
+      <div class="charts-flex">
+        <!-- Chart 1 -->
+        <div class="chart-card reveal">
+          <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:24px; font-weight:700; text-transform:uppercase; color:#89a6f9; margin-bottom:24px; display:flex; align-items:center; gap:10px; line-height:1.2;">
+            <i data-lucide="bar-chart-2" style="width:22px;height:22px;color:#fde12d; flex-shrink:0;"></i>
+            Relevance přednášek
+          </h3>
+          <canvas id="talksChart"></canvas>
+        </div>
+        <!-- Chart 2 -->
+        <div class="chart-card reveal reveal-delay-1">
+          <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:24px; font-weight:700; text-transform:uppercase; color:#89a6f9; margin-bottom:24px; display:flex; align-items:center; gap:10px; line-height:1.2;">
+            <i data-lucide="radar" style="width:22px;height:22px;color:#fde12d; flex-shrink:0;"></i>
+            Workshopy: Přínos vs. Náročnost
+          </h3>
+          <canvas id="workshopsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+// TALKS CHART — Horizontal Bar
+const talksCtx = document.getElementById('talksChart').getContext('2d');
+new Chart(talksCtx, {
+  type: 'bar',
+  data: {
+    labels: [
+      'Vibe Coding & AI nástroje',
+      'Budoucnost práce s AI',
+      'AI v byznysu',
+      'Automatizace workflow',
+      'LLM & Agenti',
+      'AI marketing',
+      'Produktivita s AI',
+      'No-code revoluce',
+      'AI terapie & wellbeing',
+      'Digitální transformace',
+      'Tech entrepreneurship',
+      'Content s AI'
+    ],
+    datasets: [{
+      label: 'Relevance (1–10)',
+      data: [10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4],
+      backgroundColor: [
+        '#fde12d','#89a6f9','#89a6f9','#b4c5fc','#b4c5fc',
+        '#d5dffd','#d5dffd','#f0f4fe','#f0f4fe','#728cd4','#728cd4','#5a6ea5'
+      ],
+      borderRadius: 4,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#141824',
+        titleColor: '#89a6f9',
+        bodyColor: '#f6f3ed',
+        borderColor: '#89a6f9',
+        borderWidth: 1
+      }
+    },
+    scales: {
+      x: {
+        min: 0, max: 10,
+        grid: { color: 'rgba(137,166,249,0.15)' },
+        ticks: { color: '#b4c5fc', font: { family: 'Barlow Condensed', size: 13 } }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#f6f3ed', font: { family: 'Barlow Condensed', size: 13 } }
+      }
+    }
+  }
+});
+
+// WORKSHOPS CHART — Radar
+const wsCtx = document.getElementById('workshopsChart').getContext('2d');
+new Chart(wsCtx, {
+  type: 'radar',
+  data: {
+    labels: [
+      'Vibe Coding','Prompt Eng.','AI Agenti','Cursor IDE',
+      'Make Automat.','AI Marketing','ChatGPT Adv.','Obr. generov.',
+      'No-code','Data analýza','AI strategie','Content'
+    ],
+    datasets: [
+      {
+        label: 'Přínos',
+        data: [10, 9, 9, 8, 8, 7, 7, 6, 6, 8, 7, 5],
+        backgroundColor: 'rgba(137,166,249,0.2)',
+        borderColor: '#89a6f9',
+        pointBackgroundColor: '#89a6f9',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fde12d',
+      },
+      {
+        label: 'Náročnost',
+        data: [7, 5, 8, 4, 6, 3, 4, 3, 2, 7, 5, 2],
+        backgroundColor: 'rgba(253,225,45,0.15)',
+        borderColor: '#fde12d',
+        pointBackgroundColor: '#fde12d',
+        pointBorderColor: '#141824',
+        pointHoverBackgroundColor: '#fff',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: { color: '#f6f3ed', font: { family: 'Barlow Condensed', size: 14 } }
+      },
+      tooltip: {
+        backgroundColor: '#141824',
+        titleColor: '#89a6f9',
+        bodyColor: '#f6f3ed',
+        borderColor: '#89a6f9',
+        borderWidth: 1
+      }
+    },
+    scales: {
+      r: {
+        min: 0, max: 10,
+        grid: { color: 'rgba(137,166,249,0.2)' },
+        angleLines: { color: 'rgba(137,166,249,0.3)' },
+        pointLabels: { color: '#b4c5fc', font: { family: 'Barlow Condensed', size: 12 } },
+        ticks: { color: '#89a6f9', backdropColor: 'transparent', font: { size: 10 } }
+      }
+    }
+  }
+});
+</script>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container" style="text-align: center;">
+      <p style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--blue-40); text-transform: uppercase; letter-spacing: 2px; margin: 0 0 12px;">
+        Hack Your Way 2026 · Osobní ohlédnutí
+      </p>
+      <p style="font-family: 'Playfair Display', serif; font-size: 14px; color: var(--blue-30); margin: 0; opacity: 0.8;">
+        #hackyourway · OREA Congress Hotel Brno · 27–29. dubna 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons init -->
+  <script>
+    lucide.createIcons();
+
+    // Hamburger menu
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var mobileNav = document.getElementById('mobileNav');
+
+    hamburgerBtn.addEventListener('click', function () {
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+    }
+
+    // Close mobile nav on scroll
+    window.addEventListener('scroll', function () {
+      mobileNav.classList.remove('open');
+    }, { passive: true });
+  </script>
+
+  <!-- Scroll Reveal: Bidirectional IntersectionObserver -->
+  <script>
+    (function () {
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            } else {
+              entry.target.classList.remove('visible');
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      revealElements.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>
